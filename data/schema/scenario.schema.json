@@ -1,0 +1,247 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/candelarialab/scenario.schema.json",
+  "title": "CandelariaLab V1 — escenario sintético",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "title",
+    "description",
+    "source_type",
+    "warning",
+    "units_per_group",
+    "simulation_params",
+    "nodes",
+    "edges",
+    "demand_waves"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3
+    },
+    "description": {
+      "type": "string",
+      "minLength": 10
+    },
+    "source_type": {
+      "const": "synthetic"
+    },
+    "warning": {
+      "type": "string",
+      "minLength": 20
+    },
+    "units_per_group": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "simulation_params": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tick_seconds",
+        "walking_speed_m_s",
+        "maximum_speed_m_s",
+        "congestion_alpha",
+        "congestion_beta",
+        "default_duration_ticks",
+        "default_seed"
+      ],
+      "properties": {
+        "tick_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60
+        },
+        "walking_speed_m_s": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 5
+        },
+        "maximum_speed_m_s": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 6
+        },
+        "congestion_alpha": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "congestion_beta": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "default_duration_ticks": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1200
+        },
+        "default_seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 500,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label",
+          "x_m",
+          "y_m"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "x_m": {
+            "type": "number"
+          },
+          "y_m": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "from",
+          "to",
+          "length_m",
+          "enabled",
+          "occupancy_capacity_units",
+          "throughput_units_per_tick",
+          "background_occupancy_units"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "from": {
+            "type": "string",
+            "minLength": 1
+          },
+          "to": {
+            "type": "string",
+            "minLength": 1
+          },
+          "length_m": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "occupancy_capacity_units": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "throughput_units_per_tick": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "background_occupancy_units": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          }
+        }
+      }
+    },
+    "demand_waves": {
+      "type": "array",
+      "maxItems": 2000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "tick",
+          "origin",
+          "destination",
+          "units"
+        ],
+        "properties": {
+          "tick": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1200
+          },
+          "origin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "destination": {
+            "type": "string",
+            "minLength": 1
+          },
+          "units": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000
+          }
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "maxItems": 2000,
+      "description": "Cierres y reaperturas dinámicos simulados al inicio de un tick",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "tick",
+          "edge_id",
+          "enabled"
+        ],
+        "properties": {
+          "tick": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1200
+          },
+          "edge_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "enabled": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,472 @@
+{
+  "schema_version": "1.0.0",
+  "id": "demanda_intensa",
+  "title": "Demanda intensa con cuellos de botella (simulada)",
+  "description": "Oleadas de demanda sintética que superan la capacidad de admisión por tick de varios segmentos. El tramo S1→S2 cierra en el tick 15 y vuelve a abrir en el 45.",
+  "source_type": "synthetic",
+  "warning": "Simulación académica con datos ficticios; no apta para evacuación ni decisiones operativas.",
+  "units_per_group": 10,
+  "simulation_params": {
+    "tick_seconds": 10,
+    "walking_speed_m_s": 1.25,
+    "maximum_speed_m_s": 1.5,
+    "congestion_alpha": 1.0,
+    "congestion_beta": 2.0,
+    "default_duration_ticks": 180,
+    "default_seed": 42
+  },
+  "nodes": [
+    {
+      "id": "S0",
+      "label": "Intersección ficticia 0",
+      "x_m": 0,
+      "y_m": 0
+    },
+    {
+      "id": "S1",
+      "label": "Intersección ficticia 1",
+      "x_m": 100,
+      "y_m": 0
+    },
+    {
+      "id": "S2",
+      "label": "Intersección ficticia 2",
+      "x_m": 200,
+      "y_m": 0
+    },
+    {
+      "id": "S3",
+      "label": "Intersección ficticia 3",
+      "x_m": 300,
+      "y_m": 0
+    },
+    {
+      "id": "S4",
+      "label": "Intersección ficticia 4",
+      "x_m": 0,
+      "y_m": 100
+    },
+    {
+      "id": "S5",
+      "label": "Intersección ficticia 5",
+      "x_m": 100,
+      "y_m": 100
+    },
+    {
+      "id": "S6",
+      "label": "Intersección ficticia 6",
+      "x_m": 200,
+      "y_m": 100
+    },
+    {
+      "id": "S7",
+      "label": "Intersección ficticia 7",
+      "x_m": 300,
+      "y_m": 100
+    },
+    {
+      "id": "S8",
+      "label": "Intersección ficticia 8",
+      "x_m": 0,
+      "y_m": 200
+    },
+    {
+      "id": "S9",
+      "label": "Intersección ficticia 9",
+      "x_m": 100,
+      "y_m": 200
+    },
+    {
+      "id": "S10",
+      "label": "Intersección ficticia 10",
+      "x_m": 200,
+      "y_m": 200
+    },
+    {
+      "id": "S11",
+      "label": "Intersección ficticia 11",
+      "x_m": 300,
+      "y_m": 200
+    }
+  ],
+  "edges": [
+    {
+      "id": "E00",
+      "from": "S0",
+      "to": "S1",
+      "length_m": 100.0,
+      "enabled": true,
+      "occupancy_capacity_units": 6,
+      "throughput_units_per_tick": 2,
+      "background_occupancy_units": 0
+    },
+    {
+      "id": "E01",
+      "from": "S1",
+      "to": "S0",
+      "length_m": 100.0,
+      "enabled": true,
+      "occupancy_capacity_units": 6,
+      "throughput_units_per_tick": 2,
+      "background_occupancy_units": 0
+    },
+    {
+      "id": "E02",
+      "from": "S0",
+      "to": "S4",
+      "length_m": 100.0,
+      "enabled": true,
+      "occupancy_capacity_units": 6,
+      "throughput_units_per_tick": 2,
+      "background_occupancy_units": 0
+    },
+    {
+      "id": "E03",
+      "from": "S4",
+      "to": "S0",
+      "length_m": 100.0,
+      "enabled": true,
+      "occupancy_capacity_units": 6,
+      "throughput_units_per_tick": 2,
+      "background_occupancy_units": 0
+    },
+    {
+      "id": "E04",
+      "from": "S1",
+      "to": "S2",
+      "length_m": 100.0,
+      "enabled": true,
+      "occupancy_capacity_units": 6,
+      "throughput_units_per_tick": 2,
+      "background_occupancy_units": 0
+    },
+    {
+      "id": "E05",
+      "from": "S2",
+      "to": "S1",
+      "length_m": 100.0,
+      "enabled": true,
+      "occupancy_capacity_units": 6,
+      "throughput_units_per_tick": 2,
+      "background_occupancy_units": 0
+    },
+    {
+      "id": "E06",
+      "from": "S1",
+      "to": "S5",
+      "length_m": 100.0,
+      "enabled": true,
+      "occupancy_capacity_units": 6,
+      "throughput_units_per_tick": 2,
+      "background_occupancy_units": 0
+    },
+    {
+      "id": "E07",
+      "from": "S5",
+      "to": "S1",
+      "length_m": 100.0,
+      "enabled": true,
+      "occupancy_capacity_units": 6,
+      "throughput_units_per_tick": 2,
+      "background_occupancy_units": 0
+    },
+    {
+      "id": "E08",
+      "from": "S2",
+      "to": "S3",
+      "length_m": 100.0,
+      "enabled": true,
+      "occupancy_capacity_units": 6,
+      "throughput_units_per_tick": 2,
+      "background_occupancy_units": 0
+    },
+    {
+      "id": "E09",
+      "from": "S3",
+      "to": "S2",
+      "length_m": 100.0,
+      "enabled": true,
+      "occupancy_capacity_units": 6,
+      "throughput_units_per_tick": 2,
+      "background_occupancy_units": 0
+    },
+    {
+      "id": "E10",
+      "from": "S2",
+      "to": "S6",
+      "length_m": 100.0,
+      "enabled": true,
+      "occupancy_capacity_units": 6,
+      "throughput_units_per_tick": 2,
+      "background_occupancy_units": 0
+    },
+    {
+      "id": "E11",
+      "from": "S6",
+      "to": "S2",
+      "length_m": 100.0,
+      "enabled": true,
+      "occupancy_capacity_units": 6,
+      "throughput_units_per_tick": 2,
+      "background_occupancy_units": 0
+    },
+    {
+      "id": "E12",
+      "from": "S3",
+      "to": "S7",
+      "length_m": 100.0,
+      "enabled": true,
+      "occupancy_capacity_units": 6,
+      "throughput_units_per_tick": 2,
+      "background_occupancy_units": 0
+    },
+    {
+      "id": "E13",
+      "from": "S7",
+      "to": "S3",
+      "length_m": 100.0,
+      "enabled": true,
+      "occupancy_capacity_units": 6,
+      "throughput_units_per_tick": 2,
+      "background_occupancy_units": 0
+    },
+    {
+      "id": "E14",
+      "from": "S4",
+      "to": "S5",
+      "length_m": 100.0,
+      "enabled": true,
+      "occupancy_capacity_units": 6,
+      "throughput_units_per_tick": 2,
+      "background_occupancy_units": 0
+    },
+    {
+      "id": "E15",
+      "from": "S5",
+      "to": "S4",
+      "length_m": 100.0,
+      "enabled": true,
+      "occupancy_capacity_units": 6,
+      "throughput_units_per_tick": 2,
+      "background_occupancy_units": 0
+    },
+    {
+      "id": "E16",
+      "from": "S4",
+      "to": "S8",
+      "length_m": 100.0,
+      "enabled": true,
+      "occupancy_capacity_units": 6,
+      "throughput_units_per_tick": 2,
+      "background_occupancy_units": 0
+    },
+    {
+      "id": "E17",
+      "from": "S8",
+      "to": "S4",
+      "length_m": 100.0,
+      "enabled": true,
+      "occupancy_capacity_units": 6,
+      "throughput_units_per_tick": 2,
+      "background_occupancy_units": 0
+    },
+    {
+      "id": "E18",
+      "from": "S5",
+      "to": "S6",
+      "length_m": 100.0,
+      "enabled": true,
+      "occupancy_capacity_units": 6,
+      "throughput_units_per_tick": 2,
+      "background_occupancy_units": 0
+    },
+    {
+      "id": "E19",
+      "from": "S6",
+      "to": "S5",
+      "length_m": 100.0,
+      "enabled": true,
+      "occupancy_capacity_units": 6,
+      "throughput_units_per_tick": 2,
+      "background_occupancy_units": 0
+    },
+    {
+      "id": "E20",
+      "from": "S5",
+      "to": "S9",
+      "length_m": 100.0,
+      "enabled": true,
+      "occupancy_capacity_units": 6,
+      "throughput_units_per_tick": 2,
+      "background_occupancy_units": 0
+    },
+    {
+      "id": "E21",
+      "from": "S9",
+      "to": "S5",
+      "length_m": 100.0,
+      "enabled": true,
+      "occupancy_capacity_units": 6,
+      "throughput_units_per_tick": 2,
+      "background_occupancy_units": 0
+    },
+    {
+      "id": "E22",
+      "from": "S6",
+      "to": "S7",
+      "length_m": 100.0,
+      "enabled": true,
+      "occupancy_capacity_units": 6,
+      "throughput_units_per_tick": 2,
+      "background_occupancy_units": 0
+    },
+    {
+      "id": "E23",
+      "from": "S7",
+      "to": "S6",
+      "length_m": 100.0,
+      "enabled": true,
+      "occupancy_capacity_units": 6,
+      "throughput_units_per_tick": 2,
+      "background_occupancy_units": 0
+    },
+    {
+      "id": "E24",
+      "from": "S6",
+      "to": "S10",
+      "length_m": 100.0,
+      "enabled": true,
+      "occupancy_capacity_units": 6,
+      "throughput_units_per_tick": 2,
+      "background_occupancy_units": 0
+    },
+    {
+      "id": "E25",
+      "from": "S10",
+      "to": "S6",
+      "length_m": 100.0,
+      "enabled": true,
+      "occupancy_capacity_units": 6,
+      "throughput_units_per_tick": 2,
+      "background_occupancy_units": 0
+    },
+    {
+      "id": "E26",
+      "from": "S7",
+      "to": "S11",
+      "length_m": 100.0,
+      "enabled": true,
+      "occupancy_capacity_units": 6,
+      "throughput_units_per_tick": 2,
+      "background_occupancy_units": 0
+    },
+    {
+      "id": "E27",
+      "from": "S11",
+      "to": "S7",
+      "length_m": 100.0,
+      "enabled": true,
+      "occupancy_capacity_units": 6,
+      "throughput_units_per_tick": 2,
+      "background_occupancy_units": 0
+    },
+    {
+      "id": "E28",
+      "from": "S8",
+      "to": "S9",
+      "length_m": 100.0,
+      "enabled": true,
+      "occupancy_capacity_units": 6,
+      "throughput_units_per_tick": 2,
+      "background_occupancy_units": 0
+    },
+    {
+      "id": "E29",
+      "from": "S9",
+      "to": "S8",
+      "length_m": 100.0,
+      "enabled": true,
+      "occupancy_capacity_units": 6,
+      "throughput_units_per_tick": 2,
+      "background_occupancy_units": 0
+    },
+    {
+      "id": "E30",
+      "from": "S9",
+      "to": "S10",
+      "length_m": 100.0,
+      "enabled": true,
+      "occupancy_capacity_units": 6,
+      "throughput_units_per_tick": 2,
+      "background_occupancy_units": 0
+    },
+    {
+      "id": "E31",
+      "from": "S10",
+      "to": "S9",
+      "length_m": 100.0,
+      "enabled": true,
+      "occupancy_capacity_units": 6,
+      "throughput_units_per_tick": 2,
+      "background_occupancy_units": 0
+    },
+    {
+      "id": "E32",
+      "from": "S10",
+      "to": "S11",
+      "length_m": 100.0,
+      "enabled": true,
+      "occupancy_capacity_units": 6,
+      "throughput_units_per_tick": 2,
+      "background_occupancy_units": 0
+    },
+    {
+      "id": "E33",
+      "from": "S11",
+      "to": "S10",
+      "length_m": 100.0,
+      "enabled": true,
+      "occupancy_capacity_units": 6,
+      "throughput_units_per_tick": 2,
+      "background_occupancy_units": 0
+    }
+  ],
+  "demand_waves": [
+    {
+      "tick": 0,
+      "origin": "S0",
+      "destination": "S11",
+      "units": 30
+    },
+    {
+      "tick": 10,
+      "origin": "S0",
+      "destination": "S11",
+      "units": 25
+    },
+    {
+      "tick": 20,
+      "origin": "S4",
+      "destination": "S7",
+      "units": 15
+    },
+    {
+      "tick": 30,
+      "origin": "S8",
+      "destination": "S3",
+      "units": 10
+    }
+  ],
+  "events": [
+    {
+      "tick": 15,
+      "edge_id": "E04",
+      "enabled": false
+    },
+    {
+      "tick": 45,
+      "edge_id": "E04",
+      "enabled": true
+    }
+  ]
+}

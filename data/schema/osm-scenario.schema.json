@@ -1,0 +1,541 @@
+{
+  "$defs": {
+    "Edge": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "from": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "title": "From",
+          "type": "string"
+        },
+        "to": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "title": "To",
+          "type": "string"
+        },
+        "length_m": {
+          "exclusiveMinimum": 0,
+          "maximum": 10000000.0,
+          "title": "Length M",
+          "type": "number"
+        },
+        "enabled": {
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "occupancy_capacity_units": {
+          "maximum": 10000,
+          "minimum": 1,
+          "title": "Occupancy Capacity Units",
+          "type": "integer"
+        },
+        "throughput_units_per_tick": {
+          "maximum": 10000,
+          "minimum": 1,
+          "title": "Throughput Units Per Tick",
+          "type": "integer"
+        },
+        "background_occupancy_units": {
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Background Occupancy Units",
+          "type": "integer"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "osm_way_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Osm Way Id"
+        },
+        "geometry": {
+          "anyOf": [
+            {
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "maxItems": 1000,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Geometry"
+        }
+      },
+      "required": [
+        "id",
+        "from",
+        "to",
+        "length_m",
+        "enabled",
+        "occupancy_capacity_units",
+        "throughput_units_per_tick",
+        "background_occupancy_units",
+        "geometry",
+        "osm_way_id"
+      ],
+      "title": "Edge",
+      "type": "object"
+    },
+    "Event": {
+      "additionalProperties": false,
+      "properties": {
+        "tick": {
+          "maximum": 1200,
+          "minimum": 0,
+          "title": "Tick",
+          "type": "integer"
+        },
+        "edge_id": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "title": "Edge Id",
+          "type": "string"
+        },
+        "enabled": {
+          "title": "Enabled",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "tick",
+        "edge_id",
+        "enabled"
+      ],
+      "title": "Event",
+      "type": "object"
+    },
+    "Node": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "x_m": {
+          "maximum": 10000000.0,
+          "minimum": -10000000.0,
+          "title": "X M",
+          "type": "number"
+        },
+        "y_m": {
+          "maximum": 10000000.0,
+          "minimum": -10000000.0,
+          "title": "Y M",
+          "type": "number"
+        },
+        "lat": {
+          "anyOf": [
+            {
+              "maximum": 90,
+              "minimum": -90,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lat"
+        },
+        "lon": {
+          "anyOf": [
+            {
+              "maximum": 180,
+              "minimum": -180,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lon"
+        },
+        "osm_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Osm Id"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "x_m",
+        "y_m",
+        "lat",
+        "lon",
+        "osm_id"
+      ],
+      "title": "Node",
+      "type": "object"
+    },
+    "Parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "tick_seconds": {
+          "const": 10,
+          "default": 10,
+          "title": "Tick Seconds",
+          "type": "integer"
+        },
+        "walking_speed_m_s": {
+          "maximum": 5,
+          "minimum": 0.01,
+          "title": "Walking Speed M S",
+          "type": "number"
+        },
+        "maximum_speed_m_s": {
+          "maximum": 6,
+          "minimum": 0.01,
+          "title": "Maximum Speed M S",
+          "type": "number"
+        },
+        "congestion_alpha": {
+          "maximum": 10,
+          "minimum": 0,
+          "title": "Congestion Alpha",
+          "type": "number"
+        },
+        "congestion_beta": {
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Congestion Beta",
+          "type": "number"
+        },
+        "default_duration_ticks": {
+          "maximum": 1200,
+          "minimum": 1,
+          "title": "Default Duration Ticks",
+          "type": "integer"
+        },
+        "default_seed": {
+          "maximum": 4294967295,
+          "minimum": 0,
+          "title": "Default Seed",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "walking_speed_m_s",
+        "maximum_speed_m_s",
+        "congestion_alpha",
+        "congestion_beta",
+        "default_duration_ticks",
+        "default_seed"
+      ],
+      "title": "Parameters",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "attribution": {
+          "maxLength": 300,
+          "title": "Attribution",
+          "type": "string"
+        },
+        "license": {
+          "const": "ODbL-1.0",
+          "title": "License",
+          "type": "string"
+        },
+        "license_url": {
+          "const": "https://www.openstreetmap.org/copyright",
+          "title": "License Url",
+          "type": "string"
+        },
+        "retrieved_at_utc": {
+          "maxLength": 40,
+          "title": "Retrieved At Utc",
+          "type": "string"
+        },
+        "source_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Source Sha256",
+          "type": "string"
+        },
+        "crs": {
+          "const": "EPSG:32719",
+          "title": "Crs",
+          "type": "string"
+        },
+        "bounds": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "title": "Bounds",
+          "type": "array"
+        },
+        "method": {
+          "maxLength": 2000,
+          "title": "Method",
+          "type": "string"
+        },
+        "limitations": {
+          "maxLength": 2000,
+          "title": "Limitations",
+          "type": "string"
+        }
+      },
+      "required": [
+        "attribution",
+        "license",
+        "license_url",
+        "retrieved_at_utc",
+        "source_sha256",
+        "crs",
+        "bounds",
+        "method",
+        "limitations"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "Wave": {
+      "additionalProperties": false,
+      "properties": {
+        "tick": {
+          "maximum": 1200,
+          "minimum": 0,
+          "title": "Tick",
+          "type": "integer"
+        },
+        "origin": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "title": "Origin",
+          "type": "string"
+        },
+        "destination": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "title": "Destination",
+          "type": "string"
+        },
+        "units": {
+          "maximum": 10000,
+          "minimum": 1,
+          "title": "Units",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "tick",
+        "origin",
+        "destination",
+        "units"
+      ],
+      "title": "Wave",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.1.0"
+    },
+    "id": {
+      "maxLength": 80,
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "title": "Id",
+      "type": "string"
+    },
+    "title": {
+      "maxLength": 200,
+      "minLength": 3,
+      "title": "Title",
+      "type": "string"
+    },
+    "description": {
+      "maxLength": 4000,
+      "minLength": 10,
+      "title": "Description",
+      "type": "string"
+    },
+    "source_type": {
+      "const": "osm"
+    },
+    "source_url": {
+      "anyOf": [
+        {
+          "maxLength": 500,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Url"
+    },
+    "provenance": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Provenance"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "default_origin": {
+      "anyOf": [
+        {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Default Origin"
+    },
+    "default_destination": {
+      "anyOf": [
+        {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Default Destination"
+    },
+    "warning": {
+      "maxLength": 2000,
+      "minLength": 20,
+      "title": "Warning",
+      "type": "string"
+    },
+    "units_per_group": {
+      "maximum": 100,
+      "minimum": 1,
+      "title": "Units Per Group",
+      "type": "integer"
+    },
+    "simulation_params": {
+      "$ref": "#/$defs/Parameters"
+    },
+    "nodes": {
+      "items": {
+        "$ref": "#/$defs/Node"
+      },
+      "maxItems": 500,
+      "minItems": 1,
+      "title": "Nodes",
+      "type": "array"
+    },
+    "edges": {
+      "items": {
+        "$ref": "#/$defs/Edge"
+      },
+      "maxItems": 2000,
+      "title": "Edges",
+      "type": "array"
+    },
+    "demand_waves": {
+      "items": {
+        "$ref": "#/$defs/Wave"
+      },
+      "maxItems": 2000,
+      "title": "Demand Waves",
+      "type": "array"
+    },
+    "events": {
+      "items": {
+        "$ref": "#/$defs/Event"
+      },
+      "maxItems": 2000,
+      "title": "Events",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "title",
+    "description",
+    "source_type",
+    "warning",
+    "units_per_group",
+    "simulation_params",
+    "nodes",
+    "edges",
+    "demand_waves",
+    "source_url",
+    "provenance",
+    "default_origin",
+    "default_destination"
+  ],
+  "title": "Scenario",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
