@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CandelariaLab · Cinco experimentos en Puno</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3eb;color:#0d2934;font:15px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+:root{--ink:#0c2834;--accent:#047662;--line:#d3d8d3;--alg:#46e5bd}
+header{background:var(--ink);color:white}header>div,main,footer{max-width:1220px;margin:auto;padding:0 30px}
+header>div,.row,.legend,.head{display:flex;align-items:center;gap:12px;justify-content:space-between}
+header>div{padding-block:14px}.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px;letter-spacing:-.8px}.brand b{color:#57e3bc}
+.subtitle{color:#c9dce4;font-size:13px}main{padding-block:28px 18px}
+.kicker{font-size:11px;font-weight:750;color:var(--accent);text-transform:uppercase;letter-spacing:1.6px}
+h1,h2,p{margin:0}h1{font:normal clamp(30px,3.6vw,49px)/1.1 Georgia,serif;letter-spacing:-1.2px;margin:7px 0 12px}
+.intro{max-width:820px;color:#465e65;font-size:16px}
+nav{display:flex;gap:7px;margin:22px 0 16px;flex-wrap:wrap}button,input{font:inherit;accent-color:var(--accent)}
+button{cursor:pointer;color:var(--ink);font-size:14px;font-weight:600;background:transparent;border:1px solid #b9c7c4;border-radius:6px;padding:9px 15px}
+button[aria-pressed=true],button:hover{background:var(--ink);color:white;border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid #d77a15;outline-offset:2px}
+.panel{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);border-radius:14px;overflow:hidden;box-shadow:0 8px 26px #10233312}
+figure{margin:0;display:flex;flex-direction:column;background:#0a2330;color:#e5f0f3;padding:20px 23px;position:relative}
+.head{font-size:13px;flex-wrap:wrap}.head b{color:var(--alg)}.head label{cursor:pointer;display:flex;align-items:center;gap:5px}
+#map{width:100%;height:clamp(350px,35vw,475px);display:block;margin:auto}
+.legend{justify-content:flex-start;flex-wrap:wrap;color:#cce1ea;font-size:12px;gap:5px 16px}
+.legend i{display:inline-block;background:var(--alg);width:21px;height:4px;vertical-align:middle;border-radius:4px;margin-right:4px}
+.legend .old{background:none;border-bottom:2px dashed #e7e4d3}
+.legend .block{background:#ff7771}figcaption{font-size:12px;color:#b4c9d4;padding-top:10px}
+a{color:inherit}article{padding:24px 28px;background:#fffefa}h2{font-size:23px;line-height:1.15;letter-spacing:-.55px;margin:5px 0 9px}
+#insight{color:#38535b;min-height:65px;font-size:15px}.algos{display:flex;gap:5px;margin:13px 0}.algos button{flex:1;padding:8px 0}
+.readings{display:grid;grid-template-columns:1.3fr .84fr 1fr;gap:5px;border-block:1px solid var(--line);padding:12px 0;margin:15px 0}
+.readings strong{display:block;font-size:clamp(20px,2.1vw,28px);letter-spacing:-.6px;line-height:1.25}
+small,.readings span,.row{font-size:13px;color:#4c6268}.row strong{color:var(--accent);font-size:20px;letter-spacing:-.4px}
+#timeline{display:block;width:100%;margin:0;cursor:pointer}#when{width:100%;display:block;margin:5px 0;cursor:pointer}
+#time{color:#213843;font-weight:600}#stats,#mean{font-size:13px;color:#38545c;margin-top:7px}#mean{background:#e4f3ee;border-left:3px solid var(--accent);padding:8px 12px;color:#14483d}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:23px}.notes p{font-size:14px;color:#3c565d;line-height:1.55;margin-top:5px}
+footer{font-size:12px;line-height:1.5;color:#455d63;padding-block:0 25px}footer p{border-top:1px solid #c6d1cf;padding-top:14px}
+@media(max-width:860px){.panel{grid-template-columns:minmax(0,1fr)}header>div,main,footer{padding-inline:17px}main{padding-top:20px}article,figure{padding:17px}#insight{min-height:0}.notes{grid-template-columns:1fr;gap:13px}.subtitle{text-align:right;font-size:11px}#map{height:min(82vw,430px)}}
+@media(max-width:520px){header>div{gap:6px}.brand{font-size:18px}.brand svg{width:29px}.subtitle{max-width:116px}nav{gap:5px;margin:16px 0 12px}nav button{font-size:12px;padding:8px;flex-grow:1}.readings span,.legend,.head,.row{font-size:11px}.intro,#insight{font-size:14px}.row strong{font-size:16px}.readings strong{font-size:19px}.kicker{font-size:10px}}
+</style></head><body>
+<header><div><div class="brand"><svg width="37" height="37" viewBox="0 0 44 44" aria-hidden="true"><path fill="#5ee1bc" d="M16 1h12v6h8v8h6v13h-6v8h-8v6H16v-6H8v-8H2V15h6V7h8z"/><path fill="#0a202c" d="M22 7 37 22 22 37 7 22Z"/><path d="M14 26 21 18l8 6" fill="none" stroke="#efaf50" stroke-width="2.6"/><circle cx="14" cy="26" r="2.6" fill="#fcce74"/><circle cx="21" cy="18" r="3" fill="#60dfbe"/><circle cx="29" cy="24" r="3" fill="#faf1dc"/></svg><span>Candelaria<b>Lab</b></span></div><span class="subtitle">Puno, Perú &nbsp; · &nbsp; Laboratorio de algoritmos</span></div></header>
+<main>
+<div class="kicker">Festividad de la Candelaria &nbsp; / &nbsp; Estudio interactivo</div>
+<h1>¿Menos tramos significan llegar antes?</h1>
+<p class="intro">Compara tres algoritmos en las calles del centro de Puno. Cambia el escenario para ver cómo los cierres y las colas alteran las llegadas de grupos ficticios.</p>
+<nav aria-label="Escenario"><button>Sin cierres</button><button>Cierre en Jr. Puno</button><button>Cierre en Jr. Tacna</button><button>Doble demanda</button><button>Destino aislado</button></nav>
+<noscript>Abre este archivo con un navegador que permita JavaScript para explorar los cinco casos.</noscript>
+<section class="panel">
+<figure>
+<div class="head"><b id="label">Ruta inicial</b><label><input id="expanded" type="checkbox"> Ver nodos expandidos</label></div>
+<svg id="map" viewBox="0 0 723 662" role="img" aria-label="Red peatonal del centro de Puno, del punto A al punto B"></svg>
+<div class="legend"><span><i></i>Ruta inicial</span><span id="base"><i class="old"></i>Ruta sin cierre</span><span id="closure"><i class="block"></i>Cierre</span></div>
+<figcaption>A &nbsp;Jr. Paula Vigil &nbsp; · &nbsp; B &nbsp;Jr. Alfonso Ugarte con Jr. Pineda Arce<br>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors · ODbL</a>. Red parcial de 198 nodos.</figcaption>
+</figure>
+<article><div class="kicker">Resultado del escenario</div>
+<div aria-live="polite"><h2 id="heading"></h2><p id="insight"></p></div>
+<div class="algos" role="group" aria-label="Algoritmo"><button>BFS</button><button>Dijkstra</button><button>A*</button></div>
+<div class="readings"><div><span>Costo inicial</span><strong id="cost"></strong></div><div><span>Tramos</span><strong id="hops"></strong></div><div><span>Expansiones</span><strong id="n"></strong></div></div>
+<div class="row"><b>Llegadas acumuladas</b><strong id="arrived"></strong></div>
+<svg id="timeline" viewBox="0 0 480 101" role="img" aria-label="Curva de llegadas en el tiempo virtual"></svg>
+<input type="range" id="when" min="0" max="179" value="179" aria-label="Tiempo de la simulación">
+<div class="row"><span>0 s</span><output id="time" for="when"></output><span>1 790 s</span></div>
+<p id="stats"></p><p id="mean"></p>
+</article></section>
+<div class="notes"><div><div class="kicker">Cómo leer la ruta</div><p>El mapa muestra el plan inicial. BFS minimiza tramos. Dijkstra y A* minimizan el costo estimado en segundos virtuales. Al avanzar, cada grupo puede cambiar de ruta en los cruces. Las expansiones cuentan nodos procesados por la búsqueda.</p></div>
+<div><div class="kicker">Alcance del ejercicio</div><p>Se muestran 15 ejecuciones precalculadas de CandelariaLab 1.3. Cada unidad agrupa diez peatones ficticios. Los cierres de calle incluyen sus dos cruces. La barra recorre los 180 estados de cada ejecución.</p></div></div>
+</main>
+<footer><p>__WARNING__</p></footer>
+<script>
+const d=__DATA__;
+const $=id=>document.getElementById(id),names=["BFS","Dijkstra","A*"],colors=["#ffc16d","#46e5bd","#adb3ff"];
+const format=x=>x==null?"—":x.toLocaleString("es-ES",{maximumFractionDigits:1}), put=(id,val)=>$(id).textContent=val;
+let c=0,a=1;
+const titles=["Dos tramos más, menor costo","Un desvío con un tramo menos","Un mismo corte, dos resultados","El mismo plan, el doble de grupos","Sin acceso al destino"];
+const lessons=[
+"BFS propone 21 tramos y llegan 28 de 30 unidades. Dijkstra y A* proponen 23 y llegan las 30. A* procesa 46 nodos menos que Dijkstra.",
+"Con Dijkstra o A*, la ruta pasa de 23 a 22 tramos. Su costo inicial sube 4,7 s y la media de viaje sube 8,7 s. La ruta de BFS no cambia.",
+"El cierre afecta a los tres métodos. Con BFS llegan 23 de 30 unidades. Con Dijkstra y A* llegan las 30, aunque su plan inicial abarca 34 tramos.",
+"Las rutas iniciales se mantienen. Al final llegan 28 de 60 unidades con BFS y 47 de 60 con los otros métodos. Quedan viajes en curso.",
+"Al interrumpir todos los accesos a B, los tres métodos detectan que no hay camino. El costo queda sin definir y las 30 unidades quedan sin ruta."
+];
+const ns=[...document.querySelectorAll("nav button")],as=[...document.querySelectorAll(".algos button")];
+const dot=(i,r,fill,stroke="none")=>'<circle cx="'+d.nodes[i][0]+'" cy="'+d.nodes[i][1]+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="3"/>';
+const line=(path,col,lw,dash="")=>'<path d="'+path+'" fill="none" stroke="'+col+'" stroke-width="'+lw+'" stroke-dasharray="'+dash+'" stroke-linejoin="round" stroke-linecap="round"/>';
+const paths=v=>v.map(i=>d.lines[i]).join("");
+const baseMap=line(d.lines.join(""),"#234655",10)+line(d.lines.join(""),"#577788",3.3)+d.nodes.map((_,i)=>dot(i,3.6,"#7393a3")).join("");
+function draw(){
+const k=d.cases[c],r=k.runs[a],b=d.cases[0].runs[a],col=colors[a],closed=k.closed.length>0;
+ns.forEach((v,i)=>v.setAttribute("aria-pressed",String(i===c)));as.forEach((v,i)=>v.setAttribute("aria-pressed",String(i===a)));
+document.documentElement.style.setProperty("--alg",col);
+put("label",names[a]+"  /  "+(r.cost==null?"Sin camino":"Ruta inicial"));put("heading",titles[c]);put("insight",lessons[c]);
+put("cost",r.cost==null?"—":format(r.cost)+" s");put("hops",r.hops??"—");put("n",r.n);
+$("base").hidden=!closed;$("closure").hidden=!closed;
+let m=baseMap;
+if($("expanded").checked)m+=r.visited.map(i=>dot(i,5.7,col)).join("");
+if(closed)m+=line(paths(b.path),"#e7e4d3",6,"10 9");
+if(r.path.length)m+=line(paths(r.path),"#0b2330",14)+line(paths(r.path),col,8);
+if(closed)m+=line(paths(k.closed),"#ff7771",9)+k.blocked.map(i=>dot(i,9,"#ff7771","#562c36")).join("");
+for(let p of ["A","B"]){const z=d[p];m+=dot(z,19,p==="A"?"#64edc5":"#ffca76","#f8f4e6")+'<text x="'+d.nodes[z][0]+'" y="'+(d.nodes[z][1]+8)+'" font-size="23" fill="#0a2330" text-anchor="middle" font-weight="800">'+p+'</text>'}
+$("map").innerHTML=m;
+$("map").setAttribute("aria-label",names[a]+", "+ns[c].textContent+". "+(r.hops==null?"Sin camino":r.hops+" tramos.")+($("expanded").checked?" "+r.n+" nodos expandidos.":""));
+put("mean",r.mean===null?"Sin llegadas. No se puede calcular una media.":"El viaje medio de las unidades que llegaron duró "+format(r.mean)+" s. "+r.detours+" de "+r.count+" unidades usaron algún tramo fuera del plan inicial.");
+time();
+}
+function time(){
+const r=d.cases[c].runs[a],i=+$("when").value, v=r.ticks[i],x=t=>5+470*t/(r.ticks.length-1),y=t=>91-82*r.ticks[t][0]/r.count;
+put("arrived",v[0]+" de "+r.count);put("time",format(i*10)+" s virtuales");put("stats",v[1]+" en espera  ·  "+v[2]+" en tránsito  ·  "+v[3]+" sin camino");
+const path="M"+r.ticks.map((_,j)=>x(j)+","+y(j)).join(" ");
+$("timeline").innerHTML=line("M5,9H475 M5,50H475 M5,91H475","#c4d5d3",1,"4 5")+line(path,"#087969",3)+line("M"+x(i)+",4V96","#db7625",1.7)+'<circle cx="'+x(i)+'" cy="'+y(i)+'" r="4.7" fill="#d36720"/>';
+$("timeline").setAttribute("aria-label",names[a]+". "+v[0]+" llegadas a los "+(i*10)+" segundos virtuales.");
+}
+ns.forEach((v,i)=>v.onclick=()=>{c=i;$("when").value=179;draw()});as.forEach((v,i)=>v.onclick=()=>{a=i;draw()});
+$("expanded").onchange=draw;$("when").oninput=time;$("timeline").onclick=e=>{let b=$("timeline").getBoundingClientRect();$("when").value=Math.round(179*((e.clientX-b.left)/b.width*480-5)/470);time()};
+draw()
+</script></body></html>

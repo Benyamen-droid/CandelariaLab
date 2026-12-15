@@ -1,0 +1,40 @@
+CandelariaLab 1.3.0 · Simulación académica con parámetros ficticios.
+No es una herramienta oficial de evacuación, seguridad pública ni gestión de emergencias.
+
+Puno · 198 nodos, 582 aristas · N1998337928 a N1998337277
+bfs · 21 tramos · costo 1150.072 s · 188 expansiones · llegadas 28/30 · media de llegadas 1531.07 s · unidades que usaron algún tramo fuera de la ruta inicial 0
+dijkstra · 23 tramos · costo 1070.412 s · 197 expansiones · llegadas 30/30 · media de llegadas 1425.00 s · unidades que usaron algún tramo fuera de la ruta inicial 26
+astar · 23 tramos · costo 1070.412 s · 151 expansiones · llegadas 30/30 · media de llegadas 1425.00 s · unidades que usaron algún tramo fuera de la ruta inicial 26
+
+Prueba 1. Carga fija de 12/12 en el sentido directo de Jirón Puno.
+saturado bfs · costo 195.56771810225885 · espera 0 · llegadas 1 · media 210.0
+saturado dijkstra · costo 195.56771810225885 · espera 0 · llegadas 1 · media 210.0
+saturado astar · costo 195.56771810225885 · espera 0 · llegadas 1 · media 210.0
+cerrado bfs · costo 195.56771810225885 · espera 0 · llegadas 1 · media 210.0
+cerrado dijkstra · costo 195.56771810225885 · espera 0 · llegadas 1 · media 210.0
+cerrado astar · costo 195.56771810225885 · espera 0 · llegadas 1 · media 210.0
+
+Prueba 2. Cierre de ambos sentidos con y sin el bloqueo de los cruces.
+Jirón Puno W1195990995_1F · bloquea cruces False · costo 1074.0567248078194
+Jirón Puno W1195990995_1F · bloquea cruces True · costo 1075.1414052357447
+Jirón Cajamarca W189172549_2R · bloquea cruces False · costo 1094.3118629452038
+Jirón Cajamarca W189172549_2R · bloquea cruces True · costo None
+
+Prueba 3. Colisiones al agrupar sentidos por vía y extremos.
+Óvalo Caracter [('W189172551_16F', 94.88), ('W189172551_16R', 94.88), ('W189172551_17F', 8.04), ('W189172551_17R', 8.04)]
+
+Verificación de todos los pares ordenados distintos. Puede tardar unos minutos.
+cierre_critico {'pares': 132, 'BFS_mayor_costo': 0, 'A*_expande_menos': 105, 'expansiones_Dijkstra': 792, 'expansiones_A*': 529, 'sin_camino': 11} · discrepancias = 0
+congestion_norte {'pares': 132, 'BFS_mayor_costo': 50, 'A*_expande_menos': 118, 'expansiones_Dijkstra': 924, 'expansiones_A*': 588} · discrepancias = 0
+corte_via {'pares': 132, 'BFS_mayor_costo': 0, 'A*_expande_menos': 104, 'expansiones_Dijkstra': 924, 'expansiones_A*': 712} · discrepancias = 0
+demanda_intensa {'pares': 132, 'BFS_mayor_costo': 0, 'A*_expande_menos': 116, 'expansiones_Dijkstra': 924, 'expansiones_A*': 600} · discrepancias = 0
+normal {'pares': 132, 'BFS_mayor_costo': 0, 'A*_expande_menos': 116, 'expansiones_Dijkstra': 924, 'expansiones_A*': 600} · discrepancias = 0
+  puno_centro · 0 de 198 orígenes
+  puno_centro · 50 de 198 orígenes
+  puno_centro · 100 de 198 orígenes
+  puno_centro · 150 de 198 orígenes
+puno_centro {'pares': 39006, 'BFS_mayor_costo': 28058, 'A*_expande_menos': 38682, 'expansiones_Dijkstra': 3900600, 'expansiones_A*': 1600939} · discrepancias = 0
+Puno · reducción de expansiones de A* frente a Dijkstra 58.96%
+Total de pares 39666 · discrepancias 0
+
+El barrido contrasta rutas estáticas. Los casos de simulación son diagnósticos.
